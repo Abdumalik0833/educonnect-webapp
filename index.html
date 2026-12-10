@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EduConnect</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: var(--tg-theme-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #222222);
+      --hint: var(--tg-theme-hint-color, #888888);
+      --button: var(--tg-theme-button-color, #2481cc);
+      --section-bg: var(--tg-theme-secondary-bg-color, #f4f4f5);
+      --radius: 14px;
+    }
+
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 28px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    header { margin-bottom: 16px; }
+    header h1 { font-size: 24px; font-weight: 700; }
+    header p { color: var(--hint); font-size: 14px; margin-top: 4px; }
+
+    section { margin-bottom: 22px; }
+    section h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--button);
+    }
+
+    .card {
+      background: var(--section-bg);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lesson-num {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--button);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .card .main { font-size: 15px; font-weight: 600; }
+    .card .sub { font-size: 13px; color: var(--hint); margin-top: 2px; }
+
+    .hw-icon {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--button);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .empty { color: var(--hint); font-size: 14px; padding: 6px 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EduConnect</h1>
+    <p id="todayLine">Bugun</p>
+  </header>
+
+  <section>
+    <h2>Bugungi dars jadvali</h2>
+    <div id="lessons"></div>
+  </section>
+
+  <section>
+    <h2>Uy vazifasi</h2>
+    <div id="homeworks"></div>
+  </section>
+
+  <script>
+    // Telegram WebApp tayyor holatga keladi
+    const tg = window.Telegram ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    // Namuna ma'lumotlar (hozircha shu yerda yozilgan)
+    const lessons = [
+      { num: 1, subject: "Matematika", time: "08:00 – 08:45", room: "12-xona" },
+      { num: 2, subject: "Ona tili", time: "09:00 – 09:45", room: "12-xona" },
+      { num: 3, subject: "Tabiatshunoslik", time: "10:00 – 10:45", room: "Laboratoriya" },
+    ];
+
+    const homeworks = [
+      { subject: "Matematika", text: "42-bet, 3–5-mashqlar", due: "Ertaga" },
+      { subject: "Ingliz tili", text: "10-sahifa, yangi so‘zlar", due: "Bugun" },
+    ];
+
+    // Bugungi sana (o‘zbekcha ko‘rinishda)
+    const today = new Date();
+    document.getElementById("todayLine").textContent =
+      today.toLocaleDateString("uz-UZ", { weekday: "long", day: "numeric", month: "long" });
+
+    // Dars jadvalini chiqarish
+    const lessonsEl = document.getElementById("lessons");
+    if (lessons.length === 0) {
+      lessonsEl.innerHTML = '<p class="empty">Bugun darslar yo‘q</p>';
+    } else {
+      lessonsEl.innerHTML = lessons.map(function (l) {
+        return '<div class="card">' +
+          '<div class="lesson-num">' + l.num + "</div>" +
+          '<div><div class="main">' + l.subject + "</div>" +
+          '<div class="sub">' + l.time + " · " + l.room + "</div></div>" +
+          "</div>";
+      }).join("");
+    }
+
+    // Uy vazifasini chiqarish
+    const homeworksEl = document.getElementById("homeworks");
+    if (homeworks.length === 0) {
+      homeworksEl.innerHTML = '<p class="empty">Uy vazifasi yo‘q</p>';
+    } else {
+      homeworksEl.innerHTML = homeworks.map(function (h) {
+        return '<div class="card">' +
+          '<div class="hw-icon">📘</div>' +
+          '<div><div class="main">' + h.subject + ": " + h.text + "</div>" +
+          '<div class="sub">Muddat: ' + h.due + "</div></div>" +
+          "</div>";
+      }).join("");
+    }
+  </script>
+</body>
+</html>
